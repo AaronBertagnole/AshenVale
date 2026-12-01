@@ -23,6 +23,27 @@ namespace AshenVale
         public static readonly Color DamageColor = new Color(1f, .96f, .8f), HurtColor = new Color(1f, .35f, .3f), HealColor = new Color(.55f, 1f, .55f);
 
         // A monster on screen: `go` stands at its feet and is mirrored to face its way; `body` is what squashes and bobs.
+        // A monster's dying sound: Audio/Sfx/death_<monster key>, or the shared "monster_death" until it has its own.
+        // The killing blow names the monster only on the host, so it is found by where the blow landed: the nearest
+        // monster on screen, or one that began fading out a moment ago. Bosses have their own death sounds.
+        void PlayDeathSound(SimEvent e)
+        {
+            MonsterView best = null; float bestD = 2f;
+            foreach (var kv in monsterViews)
+            {
+                float d = Mathf.Abs(kv.Value.go.transform.position.x - e.x) + (kv.Key == e.targetId ? -10f : 0f);
+                if (d < bestD) { bestD = d; best = kv.Value; }
+            }
+            foreach (var v in dying)
+            {
+                if (v.dying > .25f) continue;
+                float d = Mathf.Abs(v.go.transform.position.x - e.x);
+                if (d < bestD) { bestD = d; best = v; }
+            }
+            if (best == null || best.def.boss) return;
+            GameSfx.Play("death_" + best.def.key, .6f, .05f, "monster_death");
+        }
+
         sealed class MonsterView
         {
             public GameObject go;
@@ -184,6 +205,7 @@ namespace AshenVale
                     // The blow that kills (the world marks it heavy): the monster is already gone, so its last number is
                     // written from the hit itself. Hits it survives are numbered where its health drops, below.
                     if (e.heavy && e.amount > 0) Number(e.x, e.y + 1.5f, e.amount.ToString(), DamageColor, e.amount >= 60);
+                    if (e.heavy) PlayDeathSound(e);
                     continue;
                 }
                 if(e.kind==SimEventKind.RimeBurst || e.kind==SimEventKind.RimeStorm || e.kind==SimEventKind.RimeTeleport) {SpawnRimeFx(e);continue;}
