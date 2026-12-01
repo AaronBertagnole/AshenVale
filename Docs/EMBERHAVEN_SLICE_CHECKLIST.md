@@ -90,7 +90,7 @@ The owner is making the sounds (started 2026-11-25); Claude wires them in and mi
   - [x] Knight basic attack (`knight_attack`, the owner's "Swift Arc") and Ranger basic attack (`ranger_attack`, "Quick Swoosh"): in and confirmed by ear 2026-11-27. `knight_skill` and `ranger_skill` are hooked up and silent until their files arrive.
   - [x] Rimecaller frost bolt (`rime_attack`, the owner's "Frost Bolt Cast", which replaced "Rime Bolt"): in and confirmed by ear 2026-11-27.
 - [ ] Monsters: hit, death; the Marsh Toad's spit and puddle.
-  - [ ] Death sounds, one per monster as `death_<monster key>`, with `monster_death` as the shared fallback (built 2026-11-30). In so far, waiting for the owner to hear them: Hedge Shrew ("Tiny Squeak Puff"), Ash Sprout ("Withering Sprout"). Prompts for all 19 were given to the owner 2026-11-30.
+  - [ ] Death sounds, one per monster as `death_<monster key>`, with `monster_death` as the shared fallback (built 2026-11-30). Ash Sprout ("Withering Sprout"): confirmed by ear 2026-11-30. Hedge Shrew ("Tiny Squeak Puff"): too quiet or not heard on the first try; made about 6 dB louder, waiting for the owner to hear it again. Prompts for all 19 were given to the owner 2026-11-30.
 - [ ] World: item drop, pickup (gear, part, gold, potion), potion use, portal, waystone, ladder.
   - [ ] Pickup: one sound in (`pickup`, 2026-11-25) used for all four kinds until `pickup_gear` / `_part` / `_gold` / `_potion` exist. Pushed; waiting for the owner to hear it.
 - [ ] Interface: window open and close, button, buy, sell, upgrade, rank up, error.
